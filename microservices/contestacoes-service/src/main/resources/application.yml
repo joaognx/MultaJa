@@ -1,0 +1,30 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: contestacoes-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/db_contestacoes}
+    username: ${DB_USER:multaja}
+    password: ${DB_PASSWORD:multaja}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+# Circuit Breaker das chamadas ao notificacoes-service
+resilience4j:
+  circuitbreaker:
+    instances:
+      notificacoes:
+        sliding-window-size: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s

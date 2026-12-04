@@ -1,0 +1,8 @@
+plugins {
+    id 'java-library'
+}
+
+// Módulo :util — tratamento global de exceções (usado pelos 3 microsserviços, não pelo gateway).
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+}

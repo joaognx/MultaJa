@@ -1,0 +1,9 @@
+plugins {
+    id 'java-library'
+}
+
+// Módulo :api — DTOs e enums compartilhados (contratos REST entre serviços e com o frontend).
+dependencies {
+    api 'jakarta.validation:jakarta.validation-api'
+    api 'com.fasterxml.jackson.core:jackson-annotations'
+}

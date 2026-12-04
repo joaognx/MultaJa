@@ -1,0 +1,113 @@
+# Sobe todo o ecossistema com:  docker compose up --build
+# Só o gateway (8080) e o Eureka (8761, painel) ficam expostos para fora.
+# As portas 5433-5435 dos bancos estão expostas apenas para facilitar o desenvolvimento
+# (rodar um serviço pela IDE apontando para o banco do container).
+
+x-db-env: &db-env
+  POSTGRES_USER: ${POSTGRES_USER:-multaja}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-multaja}
+
+x-db-health: &db-health
+  test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+  interval: 5s
+  timeout: 3s
+  retries: 10
+
+x-service-env: &service-env
+  DB_USER: ${POSTGRES_USER:-multaja}
+  DB_PASSWORD: ${POSTGRES_PASSWORD:-multaja}
+  EUREKA_URL: http://eureka-server:8761/eureka
+  JWT_SECRET: ${JWT_SECRET:-troque-este-segredo-por-um-texto-longo-de-32-ou-mais-caracteres}
+
+services:
+  # ---------- Bancos (um por microsserviço) ----------
+  db-usuarios:
+    image: postgres:16-alpine
+    environment:
+      <<: *db-env
+      POSTGRES_DB: db_usuarios
+    ports: ["5433:5432"]
+    volumes: [db-usuarios:/var/lib/postgresql/data]
+    healthcheck: *db-health
+
+  db-notificacoes:
+    image: postgres:16-alpine
+    environment:
+      <<: *db-env
+      POSTGRES_DB: db_notificacoes
+    ports: ["5434:5432"]
+    volumes: [db-notificacoes:/var/lib/postgresql/data]
+    healthcheck: *db-health
+
+  db-contestacoes:
+    image: postgres:16-alpine
+    environment:
+      <<: *db-env
+      POSTGRES_DB: db_contestacoes
+    ports: ["5435:5432"]
+    volumes: [db-contestacoes:/var/lib/postgresql/data]
+    healthcheck: *db-health
+
+  # ---------- Spring Cloud ----------
+  eureka-server:
+    build:
+      context: .
+      args:
+        MODULE: ":spring-cloud:eureka-server"
+        MODULE_DIR: spring-cloud/eureka-server
+    ports: ["8761:8761"]
+
+  gateway:
+    build:
+      context: .
+      args:
+        MODULE: ":spring-cloud:gateway"
+        MODULE_DIR: spring-cloud/gateway
+    environment: *service-env
+    ports: ["8080:8080"]
+    depends_on: [eureka-server]
+
+  # ---------- Microsserviços ----------
+  usuarios-service:
+    build:
+      context: .
+      args:
+        MODULE: ":microservices:usuarios-service"
+        MODULE_DIR: microservices/usuarios-service
+    environment:
+      <<: *service-env
+      DB_URL: jdbc:postgresql://db-usuarios:5432/db_usuarios
+    depends_on:
+      db-usuarios: { condition: service_healthy }
+      eureka-server: { condition: service_started }
+
+  notificacoes-service:
+    build:
+      context: .
+      args:
+        MODULE: ":microservices:notificacoes-service"
+        MODULE_DIR: microservices/notificacoes-service
+    environment:
+      <<: *service-env
+      DB_URL: jdbc:postgresql://db-notificacoes:5432/db_notificacoes
+    depends_on:
+      db-notificacoes: { condition: service_healthy }
+      eureka-server: { condition: service_started }
+
+  contestacoes-service:
+    build:
+      context: .
+      args:
+        MODULE: ":microservices:contestacoes-service"
+        MODULE_DIR: microservices/contestacoes-service
+    environment:
+      <<: *service-env
+      DB_URL: jdbc:postgresql://db-contestacoes:5432/db_contestacoes
+    depends_on:
+      db-contestacoes: { condition: service_healthy }
+      eureka-server: { condition: service_started }
+
+volumes:
+  db-usuarios:
+  db-notificacoes:
+  db-contestacoes:

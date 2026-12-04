@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      # A ORDEM IMPORTA: a primeira rota cujo Path combina é usada.
+      # Rotas /internal/** NÃO existem aqui de propósito (só entre serviços).
+      routes:
+        - id: auth
+          uri: lb://usuarios-service
+          predicates:
+            - Path=/api/auth/**
+
+        - id: admin-unidades
+          uri: lb://usuarios-service
+          predicates:
+            - Path=/api/admin/unidades/**
+
+        # precisa vir ANTES da rota geral de notificações do proprietário
+        - id: proprietario-contestacao
+          uri: lb://contestacoes-service
+          predicates:
+            - Path=/api/proprietario/notificacoes/*/contestacao
+
+        - id: admin-contestacoes
+          uri: lb://contestacoes-service
+          predicates:
+            - Path=/api/admin/contestacoes/**
+
+        - id: notificacoes
+          uri: lb://notificacoes-service
+          predicates:
+            - Path=/api/admin/notificacoes/**,/api/proprietario/notificacoes/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:troque-este-segredo-por-um-texto-longo-de-32-ou-mais-caracteres}

@@ -1,0 +1,37 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: notificacoes-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/db_notificacoes}
+    username: ${DB_USER:multaja}
+    password: ${DB_PASSWORD:multaja}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+multaja:
+  prazo-contestacao-dias: 5
+
+# Circuit Breaker da chamada ao contestacoes-service (RF-A04 / RF-P04)
+resilience4j:
+  circuitbreaker:
+    instances:
+      contestacoes:
+        sliding-window-size: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+  timelimiter:
+    instances:
+      contestacoes:
+        timeout-duration: 3s
