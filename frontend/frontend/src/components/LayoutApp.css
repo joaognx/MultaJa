@@ -1,0 +1,78 @@
+.app {
+  min-height: 100dvh;
+  background: var(--pedra);
+}
+
+/* Topo claro, sem barra: marca à esquerda, pessoa e botão Sair em pílula à direita */
+.app-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 32px 0;
+}
+
+.app-usuario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-nome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.app-papel {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.app-sair {
+  height: 40px;
+  padding: 0 18px 0 14px;
+}
+
+.app-sair svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-conteudo {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 32px 56px;
+}
+
+@media (max-width: 640px) {
+  .app-topo {
+    padding: 18px 16px 0;
+  }
+
+  .app-topo .marca-texto {
+    font-size: 26px;
+  }
+
+  .app-conteudo {
+    padding: 28px 16px 40px;
+  }
+
+  .app-papel {
+    display: none;
+  }
+}

@@ -1,0 +1,356 @@
+/* ---------- Página: moldura taupe com o cartão dividido no centro ---------- */
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 56px);
+  background:
+    radial-gradient(120% 80% at 50% 0%, #b9b1a4 0%, transparent 60%),
+    var(--taupe);
+}
+
+.login-cartao {
+  width: 100%;
+  max-width: 1080px;
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fafaf6;
+  box-shadow:
+    0 1px 2px rgb(24 24 24 / 0.08),
+    0 30px 70px -30px rgb(24 24 24 / 0.45);
+  animation: cartao-sobe 600ms var(--ease-saida) both;
+}
+
+@keyframes cartao-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- Lado da ilustração ---------- */
+.login-arte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 36px 36px;
+  background: linear-gradient(180deg, #f1f1ea 0%, var(--pedra) 100%);
+  border-right: 1px solid var(--linha);
+}
+
+.login-arte-marca .marca-texto {
+  font-size: 26px;
+}
+
+.login-ilustracao {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.login-ilustracao-cartao {
+  animation: cartao-chega 800ms var(--ease-saida) 300ms both;
+}
+
+@keyframes cartao-chega {
+  from {
+    opacity: 0;
+    transform: translate(-24px, 18px);
+  }
+}
+
+.login-arte-frase {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.login-arte-frase span {
+  color: var(--vermelho);
+}
+
+/* ---------- Lado do formulário ---------- */
+.login-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+
+.login-formulario form {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-selo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--pedra);
+}
+
+.login-formulario h2 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.login-dica {
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* Aviso de sessão expirada */
+.login-aviso {
+  margin: -8px 0 18px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--vermelho);
+  background: var(--pedra);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Campo com o rótulo dentro da caixa */
+.campo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  padding: 10px 16px 9px;
+  border: 1.5px solid var(--linha);
+  border-radius: 12px;
+  background: var(--branco);
+  transition-property: border-color, box-shadow, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-saida);
+}
+
+.campo:hover {
+  border-color: var(--linha-forte);
+}
+
+.campo:focus-within {
+  border-color: var(--tinta);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgb(253 69 57 / 0.18);
+}
+
+.campo label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  cursor: text;
+}
+
+.campo:focus-within label {
+  color: var(--tinta);
+}
+
+.campo input {
+  width: 100%;
+  padding: 3px 0 1px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinta);
+}
+
+.campo input::placeholder {
+  color: #85847b;
+}
+
+.campo:has(.campo-olho) input {
+  padding-right: 40px;
+}
+
+.campo-erro {
+  border-color: var(--erro);
+  background: var(--erro-fundo);
+}
+
+.campo-erro:focus-within {
+  border-color: var(--erro);
+  box-shadow: 0 0 0 4px rgb(196 37 15 / 0.15);
+}
+
+/* Botão mostrar/ocultar senha: área de toque de 44px */
+.campo-olho {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 150ms;
+}
+
+.campo-olho:hover {
+  color: var(--tinta);
+  background: rgb(24 24 24 / 0.06);
+}
+
+.campo-olho:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: -2px;
+}
+
+/* Os dois ícones ficam empilhados e trocam com opacidade, escala e desfoque */
+.icone {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  transition-property: opacity, scale, filter;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.icone-visivel {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+
+/* Mensagem de erro */
+.login-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 22px;
+  margin: 4px 0 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--erro);
+}
+
+.login-erro:empty {
+  margin-bottom: 6px;
+}
+
+.icone-alerta {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Botão principal (usa .botao .botao-principal do index.css) */
+.login-botao {
+  height: 52px;
+  font-size: 16px;
+}
+
+.login-botao:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-top-color: var(--branco);
+  border-radius: 50%;
+  animation: gira 700ms linear infinite;
+}
+
+@keyframes gira {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.login-rodape {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ---------- Título gigante na base ---------- */
+/* ---------- Telas menores: some a ilustração ---------- */
+@media (max-width: 860px) {
+  .login {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .login-cartao {
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .login-arte {
+    display: none;
+  }
+
+  .login-formulario {
+    padding: 40px 22px;
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .login-cartao,
+  .login-ilustracao-cartao {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 1.6s;
+  }
+
+  .icone,
+  .campo {
+    transition-duration: 0ms;
+  }
+}
