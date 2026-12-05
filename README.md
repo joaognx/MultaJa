@@ -34,17 +34,26 @@ Java 17, Docker + Docker Compose, Node 20+. O Gradle vem pelo wrapper (`./gradle
 ```bash
 cp .env.example .env          # opcional
 docker compose up --build
-cd frontend && npm install && npm run dev   # http://localhost:5173
 ```
 
+- **Sistema:** http://localhost:3000 (frontend React servido pelo nginx, que repassa `/api` para o gateway)
 - Painel do Eureka: http://localhost:8761 (devem aparecer GATEWAY e os 3 serviços)
 - API: http://localhost:8080/api/...
+
+Na primeira vez o build demora alguns minutos (Gradle e npm baixam as dependências).
+Depois que tudo subir, espere uns 30 segundos para o gateway encontrar os serviços no Eureka.
 
 ## Rodar no desenvolvimento (um serviço pela IDE)
 
 ```bash
 docker compose up -d db-usuarios db-notificacoes db-contestacoes eureka-server gateway
 ./gradlew :microservices:notificacoes-service:bootRun   # o seu serviço
+```
+
+Frontend com recarga automática (fala com o gateway em `localhost:8080`):
+
+```bash
+cd frontend && npm install && npm run dev   # http://localhost:5173
 ```
 
 Os bancos ficam acessíveis em `localhost:5433` (usuarios), `5434` (notificacoes) e `5435` (contestacoes).

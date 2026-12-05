@@ -1,5 +1,6 @@
 # Sobe todo o ecossistema com:  docker compose up --build
-# Só o gateway (8080) e o Eureka (8761, painel) ficam expostos para fora.
+# Sistema: http://localhost:3000 (frontend). API: http://localhost:8080 (gateway).
+# Expostos para fora: frontend (3000), gateway (8080) e o painel do Eureka (8761).
 # As portas 5433-5435 dos bancos estão expostas apenas para facilitar o desenvolvimento
 # (rodar um serviço pela IDE apontando para o banco do container).
 
@@ -106,6 +107,14 @@ services:
     depends_on:
       db-contestacoes: { condition: service_healthy }
       eureka-server: { condition: service_started }
+
+  # ---------- Frontend ----------
+  # React compilado e servido pelo nginx, que repassa /api para o gateway.
+  frontend:
+    build:
+      context: ./frontend
+    ports: ["3000:80"]
+    depends_on: [gateway]
 
 volumes:
   db-usuarios:
