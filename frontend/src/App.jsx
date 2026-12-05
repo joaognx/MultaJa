@@ -7,7 +7,7 @@ import RotaProtegida from './components/RotaProtegida'
 // As telas logadas ficam dentro de <RotaProtegida>, que confere o login e o perfil
 // e desenha o topo com o botão Sair. Basta trocar o EmConstrucao pela página real.
 function EmConstrucao({ titulo }) {
-  return <h2>{titulo} — em construção</h2>
+  return <h2 className="titulo-secao">{titulo} — em construção</h2>
 }
 
 export default function App() {

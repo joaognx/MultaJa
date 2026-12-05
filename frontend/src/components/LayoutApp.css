@@ -1,32 +1,23 @@
 .app {
   min-height: 100dvh;
-  background: var(--creme);
+  background: var(--pedra);
 }
 
+/* Topo claro, sem barra: marca à esquerda, pessoa e botão Sair em pílula à direita */
 .app-topo {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 32px;
-  background: var(--carvao);
-  color: var(--creme);
-  border-bottom: 3px solid var(--amarelo);
-}
-
-.app-topo .marca-simbolo {
-  width: 40px;
-  height: 40px;
-}
-
-.app-topo .marca-texto {
-  font-size: 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 32px 0;
 }
 
 .app-usuario {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .app-nome {
@@ -34,38 +25,27 @@
   flex-direction: column;
   align-items: flex-end;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .app-papel {
-  font-size: 13px;
-  font-weight: 400;
-  color: #cfcabd;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
 }
 
 .app-sair {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   height: 40px;
-  padding: 0 16px 0 14px;
-  border: 1.5px solid rgb(244 241 232 / 0.35);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--creme);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition-property: border-color, color, background-color, scale;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease-saida);
+  padding: 0 18px 0 14px;
 }
 
 .app-sair svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -73,52 +53,26 @@
   stroke-linejoin: round;
 }
 
-.app-sair:hover {
-  border-color: var(--amarelo);
-  background: var(--amarelo);
-  color: var(--tinta);
-}
-
-.app-sair:active {
-  scale: 0.96;
-}
-
-.app-sair:focus-visible {
-  outline: 2px solid var(--amarelo);
-  outline-offset: 2px;
-}
-
 .app-conteudo {
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 32px;
+  padding: 40px 32px 56px;
 }
 
 @media (max-width: 640px) {
   .app-topo {
-    padding: 10px 16px;
-  }
-
-  .app-topo .marca-simbolo {
-    width: 34px;
-    height: 34px;
+    padding: 18px 16px 0;
   }
 
   .app-topo .marca-texto {
-    font-size: 17px;
+    font-size: 26px;
   }
 
   .app-conteudo {
-    padding: 20px 16px;
+    padding: 28px 16px 40px;
   }
 
   .app-papel {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-sair {
-    transition-duration: 0ms;
   }
 }

@@ -1,129 +1,79 @@
-/* ---------- Página ---------- */
+/* ---------- Página: moldura taupe com o cartão dividido no centro ---------- */
 .login {
-  position: relative;
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 40px 20px;
-  overflow: hidden;
-  background-color: var(--creme);
-  /* pontilhado discreto, como papel de bloco de notificações */
-  background-image: radial-gradient(rgb(17 17 17 / 0.07) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
+  padding: clamp(16px, 4vw, 56px);
+  background:
+    radial-gradient(120% 80% at 50% 0%, #b9b1a4 0%, transparent 60%),
+    var(--taupe);
 }
 
-/* Formas suaves ao fundo */
-.login::before,
-.login::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.login::before {
-  width: 620px;
-  height: 620px;
-  top: -260px;
-  right: -140px;
-  background: radial-gradient(circle at 35% 35%, rgb(255 195 0 / 0.35), rgb(255 195 0 / 0) 70%);
-}
-.login::after {
-  width: 460px;
-  height: 460px;
-  bottom: -220px;
-  left: -120px;
-  border: 56px solid rgb(17 17 17 / 0.05);
-}
-
-/* ---------- Cartão dividido ---------- */
 .login-cartao {
-  position: relative;
-  z-index: 1;
   width: 100%;
-  max-width: 1040px;
-  min-height: 600px;
+  max-width: 1080px;
+  min-height: 640px;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  border-radius: 28px;
+  grid-template-columns: 1.05fr 1fr;
   overflow: hidden;
-  background: #fff;
-  border: 2px solid var(--tinta);
+  border-radius: 18px;
+  background: #fafaf6;
   box-shadow:
-    0 2px 6px rgb(17 17 17 / 0.06),
-    10px 12px 0 var(--tinta);
-  animation: cartao-entra 600ms var(--ease-saida) both;
+    0 1px 2px rgb(24 24 24 / 0.08),
+    0 30px 70px -30px rgb(24 24 24 / 0.45);
+  animation: cartao-sobe 600ms var(--ease-saida) both;
 }
 
-@keyframes cartao-entra {
+@keyframes cartao-sobe {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
 }
 
-/* ---------- Lado escuro (marca) ---------- */
-.login-boasvindas {
+/* ---------- Lado da ilustração ---------- */
+.login-arte {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 48px 52px;
-  color: var(--creme);
-  background: var(--carvao);
-  overflow: hidden;
+  justify-content: space-between;
+  padding: 32px 36px 36px;
+  background: linear-gradient(180deg, #f1f1ea 0%, var(--pedra) 100%);
+  border-right: 1px solid var(--linha);
 }
 
-.login-marca .marca-texto {
-  font-size: 24px;
+.login-arte-marca .marca-texto {
+  font-size: 26px;
 }
 
-.login-texto {
-  margin-top: 56px;
-  max-width: 460px;
+.login-ilustracao {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
 }
 
-.login-texto h1 {
-  margin: 0 0 16px;
-  font-family: var(--fonte-marca);
-  font-size: clamp(34px, 4.2vw, 50px);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  max-width: 13ch;
-}
-
-.login-texto h1 em {
-  font-style: normal;
-  color: var(--amarelo);
-}
-
-.login-texto p {
-  margin: 0;
-  max-width: 30ch;
-  font-size: 17px;
-  line-height: 1.5;
-  color: #cfcabd;
-  text-wrap: pretty;
-}
-
-/* Cartão amarelo chegando ao canto do painel */
-.cartao-voando {
-  position: absolute;
-  right: -8px;
-  bottom: -22px;
-  line-height: 0;
-  animation: cartao-chega 700ms var(--ease-saida) 250ms both;
-}
-
-.cartao-voando svg {
-  filter: drop-shadow(0 18px 30px rgb(255 195 0 / 0.18));
+.login-ilustracao-cartao {
+  animation: cartao-chega 800ms var(--ease-saida) 300ms both;
 }
 
 @keyframes cartao-chega {
   from {
     opacity: 0;
-    transform: translateX(-60px) rotate(8deg);
+    transform: translate(-24px, 18px);
   }
+}
+
+.login-arte-frase {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.login-arte-frase span {
+  color: var(--vermelho);
 }
 
 /* ---------- Lado do formulário ---------- */
@@ -131,7 +81,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 52px;
+  padding: 48px 40px;
 }
 
 .login-formulario form {
@@ -141,12 +91,25 @@
   flex-direction: column;
 }
 
+.login-selo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--pedra);
+}
+
 .login-formulario h2 {
-  margin: 0 0 6px;
-  font-family: var(--fonte-marca);
-  font-size: 30px;
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .login-dica {
@@ -154,31 +117,30 @@
   font-size: 15px;
   line-height: 1.45;
   color: var(--tinta-suave);
+  text-align: center;
   text-wrap: pretty;
 }
 
 /* Aviso de sessão expirada */
 .login-aviso {
-  margin: -12px 0 20px;
+  margin: -8px 0 18px;
   padding: 10px 14px;
-  border: 1.5px solid var(--tinta);
-  border-radius: 10px;
-  background: var(--status-pendente-fundo);
-  color: var(--tinta);
+  border-left: 3px solid var(--vermelho);
+  background: var(--pedra);
   font-size: 14px;
   line-height: 1.45;
 }
 
-/* Campo com o rótulo dentro da caixa, como na referência */
+/* Campo com o rótulo dentro da caixa */
 .campo {
   position: relative;
   display: flex;
   flex-direction: column;
-  margin-bottom: 14px;
-  padding: 9px 14px 8px;
+  margin-bottom: 10px;
+  padding: 10px 16px 9px;
   border: 1.5px solid var(--linha);
   border-radius: 12px;
-  background: #fff;
+  background: var(--branco);
   transition-property: border-color, box-shadow, background-color;
   transition-duration: 150ms;
   transition-timing-function: var(--ease-saida);
@@ -190,12 +152,15 @@
 
 .campo:focus-within {
   border-color: var(--tinta);
-  box-shadow: 0 0 0 4px rgb(255 195 0 / 0.45);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgb(253 69 57 / 0.18);
 }
 
 .campo label {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--tinta-suave);
   cursor: text;
 }
@@ -206,7 +171,7 @@
 
 .campo input {
   width: 100%;
-  padding: 2px 0;
+  padding: 3px 0 1px;
   border: 0;
   outline: 0;
   background: transparent;
@@ -216,10 +181,9 @@
 }
 
 .campo input::placeholder {
-  color: #8a8579;
+  color: #85847b;
 }
 
-/* espaço para o botão do olho */
 .campo:has(.campo-olho) input {
   padding-right: 40px;
 }
@@ -231,7 +195,7 @@
 
 .campo-erro:focus-within {
   border-color: var(--erro);
-  box-shadow: 0 0 0 4px rgb(180 35 24 / 0.15);
+  box-shadow: 0 0 0 4px rgb(196 37 15 / 0.15);
 }
 
 /* Botão mostrar/ocultar senha: área de toque de 44px */
@@ -246,7 +210,7 @@
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   background: transparent;
   color: var(--tinta-suave);
   cursor: pointer;
@@ -256,7 +220,7 @@
 
 .campo-olho:hover {
   color: var(--tinta);
-  background: rgb(17 17 17 / 0.06);
+  background: rgb(24 24 24 / 0.06);
 }
 
 .campo-olho:focus-visible {
@@ -294,7 +258,7 @@
   align-items: flex-start;
   gap: 8px;
   min-height: 22px;
-  margin: 2px 0 14px;
+  margin: 4px 0 14px;
   font-size: 14px;
   line-height: 1.45;
   color: var(--erro);
@@ -315,42 +279,10 @@
   stroke-linecap: round;
 }
 
-/* Botão principal */
+/* Botão principal (usa .botao .botao-principal do index.css) */
 .login-botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 50px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--amarelo);
-  color: var(--tinta);
-  font: inherit;
+  height: 52px;
   font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  border: 2px solid var(--tinta);
-  box-shadow: 4px 4px 0 var(--tinta);
-  transition-property: background-color, translate, box-shadow;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease-saida);
-}
-
-.login-botao:hover:not(:disabled) {
-  background: #ffd23f;
-  translate: -1px -1px;
-  box-shadow: 5px 5px 0 var(--tinta);
-}
-
-.login-botao:active:not(:disabled) {
-  translate: 3px 3px;
-  box-shadow: 1px 1px 0 var(--tinta);
-}
-
-.login-botao:focus-visible {
-  outline: 3px solid var(--tinta);
-  outline-offset: 3px;
 }
 
 .login-botao:disabled {
@@ -361,8 +293,8 @@
 .spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid rgb(17 17 17 / 0.25);
-  border-top-color: var(--tinta);
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-top-color: var(--branco);
   border-radius: 50%;
   animation: gira 700ms linear infinite;
 }
@@ -374,7 +306,7 @@
 }
 
 .login-rodape {
-  margin: 22px 0 0;
+  margin: 20px 0 0;
   font-size: 14px;
   line-height: 1.45;
   color: var(--tinta-suave);
@@ -382,7 +314,8 @@
   text-wrap: pretty;
 }
 
-/* ---------- Telas menores ---------- */
+/* ---------- Título gigante na base ---------- */
+/* ---------- Telas menores: some a ilustração ---------- */
 @media (max-width: 860px) {
   .login {
     padding: 0;
@@ -393,43 +326,22 @@
     grid-template-columns: 1fr;
     min-height: 100dvh;
     border-radius: 0;
-  }
-
-  .login-boasvindas {
-    padding: 28px 24px 32px;
-  }
-
-  .login-texto {
-    margin: 40px 0 0;
-  }
-
-  .login-texto h1 {
-    font-size: 34px;
-  }
-
-  .login-texto p {
-    font-size: 16px;
-  }
-
-  .cartao-voando {
-    display: none;
-  }
-
-  .login-cartao {
-    border: 0;
     box-shadow: none;
   }
 
+  .login-arte {
+    display: none;
+  }
+
   .login-formulario {
-    align-items: flex-start;
-    padding: 32px 24px 40px;
+    padding: 40px 22px;
   }
 }
 
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   .login-cartao,
-  .cartao-voando {
+  .login-ilustracao-cartao {
     animation: none;
   }
 
@@ -438,8 +350,7 @@
   }
 
   .icone,
-  .campo,
-  .login-botao {
+  .campo {
     transition-duration: 0ms;
   }
 }
