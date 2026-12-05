@@ -43,29 +43,22 @@ export default function Login() {
   return (
     <main className="login">
       <div className="login-cartao">
-        <section className="login-boasvindas">
-          <Marca className="login-marca" variante="escura" />
-
-          <div className="login-texto">
-            <h1>
-              Seu condomínio, <em>sem papelada.</em>
-            </h1>
-            <p>
-              O síndico registra as notificações. Você acompanha as da sua unidade e
-              contesta dentro do prazo.
-            </p>
-          </div>
-
-          {/* O cartão amarelo chegando: a notificação que vem "já" */}
-          <div className="cartao-voando" aria-hidden="true">
-            <SimboloCartao tamanho={210} corLinhas="var(--creme)" />
-          </div>
+        <section className="login-arte" aria-hidden="true">
+          <Marca className="login-arte-marca" />
+          <IlustracaoCondominio />
+          <p className="login-arte-frase">
+            Seu condomínio, <br />
+            sem papelada<span>.</span>
+          </p>
         </section>
 
         <section className="login-formulario">
           <form onSubmit={entrar} noValidate={false}>
-            <h2>Entrar</h2>
-            <p className="login-dica">Use o e-mail cadastrado pela administração do condomínio.</p>
+            <span className="login-selo" aria-hidden="true">
+              <SimboloCartao tamanho={34} />
+            </span>
+            <h2>Bem-vindo de volta</h2>
+            <p className="login-dica">Entre para acompanhar as notificações do condomínio.</p>
 
             {sessaoExpirou && !erro && (
               <p className="login-aviso" role="status">
@@ -123,9 +116,10 @@ export default function Login() {
               )}
             </p>
 
-            <button type="submit" className="login-botao" disabled={carregando}>
+            <button type="submit" className="botao botao-principal login-botao" disabled={carregando}>
               {carregando && <span className="spinner" aria-hidden="true" />}
               {carregando ? 'Entrando…' : 'Entrar'}
+              {!carregando && <span aria-hidden="true">→</span>}
             </button>
 
             <p className="login-rodape">
@@ -135,6 +129,72 @@ export default function Login() {
         </section>
       </div>
     </main>
+  )
+}
+
+// Ilustração: os prédios do condomínio, uma unidade acesa em vermelho
+// e a notificação (o cartão vermelho) saindo dela.
+function IlustracaoCondominio() {
+  const janelas = []
+  for (let linha = 0; linha < 6; linha++) {
+    for (let coluna = 0; coluna < 3; coluna++) {
+      const acesa = linha === 2 && coluna === 2
+      janelas.push(
+        <rect
+          key={`${linha}-${coluna}`}
+          x={110 + coluna * 30}
+          y={142 + linha * 34}
+          width="18"
+          height="20"
+          rx="2"
+          fill={acesa ? 'var(--vermelho)' : 'var(--pedra)'}
+          opacity={acesa ? 1 : 0.28}
+        />,
+      )
+    }
+  }
+
+  return (
+    <svg className="login-ilustracao" viewBox="0 0 480 400" role="presentation">
+      <ellipse cx="240" cy="364" rx="196" ry="13" fill="var(--tinta)" opacity="0.1" />
+
+      {/* prédio de trás */}
+      <rect x="196" y="196" width="92" height="168" fill="#3a3a37" />
+      {[0, 1, 2, 3].map((l) =>
+        [0, 1].map((c) => (
+          <rect key={`b${l}${c}`} x={216 + c * 32} y={216 + l * 34} width="18" height="20" rx="2" fill="var(--pedra)" opacity="0.18" />
+        )),
+      )}
+
+      {/* prédio da frente */}
+      <rect x="92" y="122" width="122" height="242" fill="var(--tinta)" />
+      {janelas}
+      <rect x="138" y="330" width="30" height="34" fill="var(--pedra)" opacity="0.28" />
+
+      {/* trajeto da notificação */}
+      <path
+        d="M196 220 C 250 200, 270 120, 318 132"
+        fill="none"
+        stroke="var(--vermelho)"
+        strokeWidth="3"
+        strokeDasharray="2 9"
+        strokeLinecap="round"
+      />
+
+      {/* cartão vermelho */}
+      <g className="login-ilustracao-cartao">
+        <g stroke="var(--tinta)" strokeWidth="7" strokeLinecap="round">
+          <line x1="292" y1="168" x2="318" y2="168" />
+          <line x1="284" y1="186" x2="310" y2="186" />
+          <line x1="296" y1="204" x2="322" y2="204" />
+        </g>
+        <g transform="rotate(12 384 180)">
+          <rect x="330" y="96" width="112" height="160" rx="12" fill="var(--vermelho)" />
+          <path d="M354 208 L386 180 L418 208 V238 H354 Z" fill="var(--branco)" />
+          <rect x="378" y="218" width="16" height="20" fill="var(--vermelho)" />
+        </g>
+      </g>
+    </svg>
   )
 }
 

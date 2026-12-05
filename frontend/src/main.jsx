@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/outfit'
-import '@fontsource/archivo-black'
+import '@fontsource-variable/inter-tight'
 import './index.css'
 import App from './App.jsx'
 

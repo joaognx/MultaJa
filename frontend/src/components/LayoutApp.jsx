@@ -17,13 +17,13 @@ export default function LayoutApp({ sessao }) {
   return (
     <div className="app">
       <header className="app-topo">
-        <Marca className="app-marca" variante="escura" />
+        <Marca className="app-marca" />
         <div className="app-usuario">
           <span className="app-nome">
             {sessao.nome}
             <span className="app-papel">{papel}</span>
           </span>
-          <button type="button" className="app-sair" onClick={sair}>
+          <button type="button" className="botao botao-claro app-sair" onClick={sair}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
               <path d="m16 17 5-5-5-5" />

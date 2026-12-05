@@ -1,41 +1,44 @@
-/* Identidade "Cartão Amarelo" — ver public/marca/ para os arquivos do logo */
+/*
+ * Identidade MultaJá — "cartão vermelho"
+ * Paleta curta: pedra, preto, branco e um vermelho de destaque.
+ * Tipografia: Inter Tight, títulos grandes em caixa alta e com espaçamento apertado.
+ */
 :root {
   /* Marca */
-  --amarelo: #ffc300; /* o cartão: destaques, foco, seleção */
-  --amarelo-escuro: #e0a800; /* "JÁ" do logo sobre fundo claro */
-  --tinta: #111111; /* preto da marca: textos e botões */
-  --carvao: #161616; /* fundos escuros */
-  --carvao-2: #232323;
-  --creme: #f4f1e8; /* fundo das páginas */
+  --vermelho: #fd4539; /* destaque: cartão, botão principal, foco */
+  --vermelho-escuro: #d92f23;
+  --tinta: #181818; /* textos e superfícies escuras */
+  --pedra: #e5e5db; /* fundo das páginas */
+  --branco: #ffffff;
+  --taupe: #a89f91; /* moldura/apoio */
 
   /* Interface */
-  --tinta-suave: #5f5b52;
-  --linha: #dcd7c9;
-  --linha-forte: #b9b2a0;
-  --erro: #b42318;
-  --erro-fundo: #fef0ee;
+  --tinta-suave: #5c5b55;
+  --linha: #d2d1c5;
+  --linha-forte: #a9a89c;
+  --erro: #c4250f;
+  --erro-fundo: #ffe8e3;
 
   /* Status (badges) */
-  --status-pendente-fundo: #fff3c4;
-  --status-pendente-texto: #8a5a00;
-  --status-contestada-fundo: #dbeafe;
-  --status-contestada-texto: #1e40af;
-  --status-encerrada-fundo: #e7e5df;
-  --status-encerrada-texto: #3f3b34;
-  --status-analise-fundo: #ede9fe;
-  --status-analise-texto: #5b21b6;
-  --status-aceita-fundo: #dcfce7;
-  --status-aceita-texto: #166534;
-  --status-rejeitada-fundo: #fee2e2;
-  --status-rejeitada-texto: #991b1b;
+  --status-pendente-fundo: #ffe1db;
+  --status-pendente-texto: #b8260f;
+  --status-contestada-fundo: #dce4ee;
+  --status-contestada-texto: #2d4a73;
+  --status-encerrada-fundo: #d6d6cb;
+  --status-encerrada-texto: #45453e;
+  --status-analise-fundo: #f3e7c9;
+  --status-analise-texto: #7a5600;
+  --status-aceita-fundo: #d9ead9;
+  --status-aceita-texto: #2c6a33;
+  --status-rejeitada-fundo: #181818;
+  --status-rejeitada-texto: #ffffff;
 
-  --fonte: 'Outfit Variable', system-ui, sans-serif;
-  --fonte-marca: 'Archivo Black', 'Outfit Variable', system-ui, sans-serif;
+  --fonte: 'Inter Tight Variable', system-ui, sans-serif;
   --ease-saida: cubic-bezier(0.2, 0, 0, 1);
 
   font-family: var(--fonte);
   color: var(--tinta);
-  background: var(--creme);
+  background: var(--pedra);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -51,40 +54,120 @@ body {
 }
 
 ::selection {
-  background: var(--amarelo);
-  color: var(--tinta);
+  background: var(--vermelho);
+  color: var(--branco);
 }
 
-input {
-  caret-color: var(--tinta);
+input,
+textarea {
+  caret-color: var(--vermelho);
+}
+
+/* ---------- Títulos grandes (estilo editorial) ---------- */
+.titulo-gigante {
+  margin: 0;
+  font-weight: 650;
+  font-size: clamp(44px, 7vw, 112px);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.titulo-secao {
+  margin: 0;
+  font-weight: 650;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+/* ---------- Botões em pílula ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, color, border-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-saida);
+}
+.botao:active:not(:disabled) {
+  scale: 0.97;
+}
+.botao:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.botao-principal {
+  /* vermelho-escuro: texto branco com contraste 4,8:1 (o vermelho vivo dá 3,45:1) */
+  background: var(--vermelho-escuro);
+  color: var(--branco);
+}
+.botao-principal:hover:not(:disabled) {
+  background: #b8261b;
+}
+
+.botao-claro {
+  background: var(--branco);
+  color: var(--tinta);
+}
+.botao-claro:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.botao-contorno {
+  background: transparent;
+  border-color: currentColor;
+}
+
+/* Etiquetas (tags com contorno) */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ---------- Marca (logo) ---------- */
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   line-height: 1;
 }
 
 .marca-texto {
-  font-family: var(--fonte-marca);
-  font-size: 22px;
-  letter-spacing: -0.01em;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  /* compensa o espaço interno da fonte para alinhar com o símbolo */
+  translate: 0 -2px;
 }
 
 .marca-clara {
   color: var(--tinta);
 }
-.marca-clara .marca-ja {
-  color: var(--amarelo-escuro);
-}
 
 .marca-escura {
-  color: var(--creme);
-}
-.marca-escura .marca-ja {
-  color: var(--amarelo);
+  color: var(--branco);
 }
 
 /* ---------- Badges de status (para as telas de notificação) ---------- */
@@ -92,7 +175,8 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
+  height: 28px;
+  padding: 0 12px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
@@ -100,8 +184,8 @@ input {
 }
 .status::before {
   content: '';
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: currentColor;
 }
@@ -111,3 +195,9 @@ input {
 .status-aguardando-analise { background: var(--status-analise-fundo); color: var(--status-analise-texto); }
 .status-aceita { background: var(--status-aceita-fundo); color: var(--status-aceita-texto); }
 .status-rejeitada { background: var(--status-rejeitada-fundo); color: var(--status-rejeitada-texto); }
+
+@media (prefers-reduced-motion: reduce) {
+  .botao {
+    transition-duration: 0ms;
+  }
+}
