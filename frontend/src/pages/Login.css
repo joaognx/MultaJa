@@ -1,0 +1,447 @@
+/* ---------- Página ---------- */
+.login {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background: linear-gradient(170deg, var(--azul) 0%, #5d7bf2 55%, var(--agua) 100%);
+}
+
+/* Dois círculos suaves ao fundo, como na referência */
+.login::before,
+.login::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.login::before {
+  width: 620px;
+  height: 620px;
+  top: -260px;
+  right: -140px;
+  background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 70%);
+}
+.login::after {
+  width: 460px;
+  height: 460px;
+  bottom: -220px;
+  left: -120px;
+  border: 56px solid rgb(255 255 255 / 0.12);
+}
+
+/* ---------- Cartão dividido ---------- */
+.login-cartao {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgb(22 27 61 / 0.08),
+    0 30px 60px -20px rgb(22 27 61 / 0.35);
+  animation: cartao-entra 600ms var(--ease-saida) both;
+}
+
+@keyframes cartao-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---------- Lado azul ---------- */
+.login-boasvindas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 52px;
+  color: #fff;
+  background: var(--azul);
+  overflow: hidden;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.login-marca {
+  color: #fff;
+}
+
+.login-texto {
+  margin-top: 72px;
+  max-width: 440px;
+}
+
+.login-texto h1 {
+  margin: 0 0 16px;
+  font-size: clamp(36px, 4.4vw, 54px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  max-width: 11ch;
+}
+
+.login-texto p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #e3e8ff;
+  text-wrap: pretty;
+}
+
+/* Fachada: as janelas são as unidades; a âmbar é a notificada */
+.fachada {
+  position: absolute;
+  right: 52px;
+  bottom: -18px;
+  display: grid;
+  grid-template-columns: repeat(5, 34px);
+  gap: 12px 14px;
+  padding: 22px 22px 40px;
+  border-radius: 14px 14px 0 0;
+  background: rgb(255 255 255 / 0.07);
+}
+
+.janela {
+  height: 42px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.14);
+  animation: janela-aparece 420ms var(--ease-saida) both;
+  animation-delay: calc(250ms + var(--i) * 25ms);
+}
+
+.janela-acesa {
+  background: var(--ambar);
+  box-shadow: 0 8px 22px -4px rgb(255 201 77 / 0.6);
+  animation:
+    janela-aparece 420ms var(--ease-saida) both,
+    janela-acende 500ms var(--ease-saida) both;
+  animation-delay: calc(250ms + var(--i) * 25ms), 1000ms;
+}
+
+@keyframes janela-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes janela-acende {
+  from {
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: 0 8px 22px -4px rgb(255 201 77 / 0);
+  }
+}
+
+/* ---------- Lado do formulário ---------- */
+.login-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 52px;
+}
+
+.login-formulario form {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-formulario h2 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.login-dica {
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+  text-wrap: pretty;
+}
+
+/* Campo com o rótulo dentro da caixa, como na referência */
+.campo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  padding: 9px 14px 8px;
+  border: 1.5px solid var(--linha);
+  border-radius: 12px;
+  background: #fff;
+  transition-property: border-color, box-shadow, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-saida);
+}
+
+.campo:hover {
+  border-color: #aab3e6;
+}
+
+.campo:focus-within {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgb(67 87 238 / 0.15);
+}
+
+.campo label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-suave);
+  cursor: text;
+}
+
+.campo:focus-within label {
+  color: var(--azul);
+}
+
+.campo input {
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinta);
+}
+
+.campo input::placeholder {
+  color: #6b7196;
+}
+
+/* espaço para o botão do olho */
+.campo:has(.campo-olho) input {
+  padding-right: 40px;
+}
+
+.campo-erro {
+  border-color: var(--erro);
+  background: var(--erro-fundo);
+}
+
+.campo-erro:focus-within {
+  border-color: var(--erro);
+  box-shadow: 0 0 0 4px rgb(194 38 75 / 0.15);
+}
+
+/* Botão mostrar/ocultar senha: área de toque de 44px */
+.campo-olho {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 150ms;
+}
+
+.campo-olho:hover {
+  color: var(--azul);
+  background: rgb(67 87 238 / 0.08);
+}
+
+.campo-olho:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: -2px;
+}
+
+/* Os dois ícones ficam empilhados e trocam com opacidade, escala e desfoque */
+.icone {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  transition-property: opacity, scale, filter;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.icone-visivel {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+
+/* Mensagem de erro */
+.login-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 22px;
+  margin: 2px 0 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--erro);
+}
+
+.login-erro:empty {
+  margin-bottom: 6px;
+}
+
+.icone-alerta {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Botão principal */
+.login-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--azul);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgb(67 87 238 / 0.7);
+  transition-property: background-color, scale, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-saida);
+}
+
+.login-botao:hover:not(:disabled) {
+  background: var(--azul-noite);
+}
+
+.login-botao:active:not(:disabled) {
+  scale: 0.96;
+}
+
+.login-botao:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+.login-botao:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: gira 700ms linear infinite;
+}
+
+@keyframes gira {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.login-rodape {
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 860px) {
+  .login {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .login-cartao {
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .login-boasvindas {
+    padding: 28px 24px 32px;
+  }
+
+  .login-texto {
+    margin: 40px 0 0;
+  }
+
+  .login-texto h1 {
+    font-size: 34px;
+  }
+
+  .login-texto p {
+    font-size: 16px;
+  }
+
+  .fachada {
+    display: none;
+  }
+
+  .login-formulario {
+    align-items: flex-start;
+    padding: 32px 24px 40px;
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .login-cartao,
+  .janela,
+  .janela-acesa {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 1.6s;
+  }
+
+  .icone,
+  .campo,
+  .login-botao {
+    transition-duration: 0ms;
+  }
+}

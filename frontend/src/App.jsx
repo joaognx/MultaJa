@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Login from './pages/Login'
 
 // Esqueleto de rotas. Cada página fica em src/pages:
 //   Pessoa 1: Login            Pessoa 2: telas do Administrador     Pessoa 3: telas do Proprietário
@@ -11,7 +12,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<EmConstrucao titulo="Login" />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/admin/notificacoes" element={<EmConstrucao titulo="Admin: notificações" />} />
         <Route path="/admin/notificacoes/nova" element={<EmConstrucao titulo="Admin: nova notificação" />} />
         <Route path="/admin/notificacoes/:id" element={<EmConstrucao titulo="Admin: detalhe" />} />

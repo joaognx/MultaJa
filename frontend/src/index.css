@@ -1,0 +1,39 @@
+:root {
+  --azul: #4357ee;
+  --azul-noite: #26309e;
+  --agua: #7fe0e6;
+  --ambar: #ffc94d;
+  --tinta: #161b3d;
+  --tinta-suave: #575d84;
+  --nevoa: #f3f5fc;
+  --linha: #d5daf0;
+  --erro: #c2264b;
+  --erro-fundo: #fdeef2;
+
+  --fonte: 'Outfit Variable', system-ui, sans-serif;
+  --ease-saida: cubic-bezier(0.2, 0, 0, 1);
+
+  font-family: var(--fonte);
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background: var(--ambar);
+  color: var(--tinta);
+}
+
+input {
+  caret-color: var(--azul);
+}
