@@ -34,12 +34,12 @@ public class AuthService {
     }
 
     public LoginResponse login(LoginRequest request) {
-        // 1 e 2: busca pelo e-mail e confere a senha; se qualquer um falhar -> 401
+        // busca pelo e-mail e confere a senha; se qualquer um falhar -> 401
         Usuario usuario = usuarios.findByEmail(request.email())
                 .filter(u -> encoder.matches(request.senha(), u.getSenhaHash()))
                 .orElseThrow(() -> new NaoAutenticadoException("E-mail ou senha inválidos"));
 
-        // 3: gera o JWT com o id (subject) e o perfil (claim), válido por 1 hora
+        // gera o JWT com o id (subject) e o perfil (claim), válido por 1 hora
         Date agora = new Date();
         String token = Jwts.builder()
                 .subject(usuario.getId().toString())
