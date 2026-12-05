@@ -1,13 +1,9 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import api from '../services/api'
-import Marca from '../components/Marca'
+import { lerSessao, salvarSessao, telaInicial } from '../services/auth'
+import Marca, { SimboloCartao } from '../components/Marca'
 import './Login.css'
-
-// Fachada decorativa: 5 colunas x 4 andares; a janela acesa é a "unidade notificada".
-const ANDARES = 4
-const COLUNAS = 5
-const JANELA_ACESA = 13
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -16,6 +12,14 @@ export default function Login() {
   const [erro, setErro] = useState('')
   const [carregando, setCarregando] = useState(false)
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const sessaoExpirou = params.get('expirou') === '1'
+
+  // Quem já está logado vai direto para a sua tela inicial.
+  const sessao = lerSessao()
+  if (sessao) {
+    return <Navigate to={telaInicial(sessao.perfil)} replace />
+  }
 
   async function entrar(e) {
     e.preventDefault()
@@ -23,17 +27,8 @@ export default function Login() {
     setCarregando(true)
     try {
       const resposta = await api.post('/auth/login', { email, senha })
-      const { token, perfil, nome } = resposta.data
-
-      localStorage.setItem('token', token)
-      localStorage.setItem('perfil', perfil)
-      localStorage.setItem('nome', nome)
-
-      if (perfil === 'ADMIN') {
-        navigate('/admin/notificacoes')
-      } else {
-        navigate('/proprietario/notificacoes')
-      }
+      salvarSessao(resposta.data)
+      navigate(telaInicial(resposta.data.perfil), { replace: true })
     } catch (err) {
       if (err.response?.status === 401) {
         setErro('E-mail ou senha incorretos. Confira os dados e tente de novo.')
@@ -49,24 +44,21 @@ export default function Login() {
     <main className="login">
       <div className="login-cartao">
         <section className="login-boasvindas">
-          <Marca className="login-marca" />
+          <Marca className="login-marca" variante="escura" />
 
           <div className="login-texto">
-            <h1>Seu condomínio, sem papelada.</h1>
+            <h1>
+              Seu condomínio, <em>sem papelada.</em>
+            </h1>
             <p>
               O síndico registra as notificações. Você acompanha as da sua unidade e
               contesta dentro do prazo.
             </p>
           </div>
 
-          <div className="fachada" aria-hidden="true">
-            {Array.from({ length: ANDARES * COLUNAS }, (_, i) => (
-              <span
-                key={i}
-                className={i === JANELA_ACESA ? 'janela janela-acesa' : 'janela'}
-                style={{ '--i': i }}
-              />
-            ))}
+          {/* O cartão amarelo chegando: a notificação que vem "já" */}
+          <div className="cartao-voando" aria-hidden="true">
+            <SimboloCartao tamanho={210} corLinhas="var(--creme)" />
           </div>
         </section>
 
@@ -74,6 +66,12 @@ export default function Login() {
           <form onSubmit={entrar} noValidate={false}>
             <h2>Entrar</h2>
             <p className="login-dica">Use o e-mail cadastrado pela administração do condomínio.</p>
+
+            {sessaoExpirou && !erro && (
+              <p className="login-aviso" role="status">
+                Sua sessão expirou. Entre de novo para continuar.
+              </p>
+            )}
 
             <div className={erro ? 'campo campo-erro' : 'campo'}>
               <label htmlFor="email">E-mail</label>

@@ -1,20 +1,41 @@
+/* Identidade "Cartão Amarelo" — ver public/marca/ para os arquivos do logo */
 :root {
-  --azul: #4357ee;
-  --azul-noite: #26309e;
-  --agua: #7fe0e6;
-  --ambar: #ffc94d;
-  --tinta: #161b3d;
-  --tinta-suave: #575d84;
-  --nevoa: #f3f5fc;
-  --linha: #d5daf0;
-  --erro: #c2264b;
-  --erro-fundo: #fdeef2;
+  /* Marca */
+  --amarelo: #ffc300; /* o cartão: destaques, foco, seleção */
+  --amarelo-escuro: #e0a800; /* "JÁ" do logo sobre fundo claro */
+  --tinta: #111111; /* preto da marca: textos e botões */
+  --carvao: #161616; /* fundos escuros */
+  --carvao-2: #232323;
+  --creme: #f4f1e8; /* fundo das páginas */
+
+  /* Interface */
+  --tinta-suave: #5f5b52;
+  --linha: #dcd7c9;
+  --linha-forte: #b9b2a0;
+  --erro: #b42318;
+  --erro-fundo: #fef0ee;
+
+  /* Status (badges) */
+  --status-pendente-fundo: #fff3c4;
+  --status-pendente-texto: #8a5a00;
+  --status-contestada-fundo: #dbeafe;
+  --status-contestada-texto: #1e40af;
+  --status-encerrada-fundo: #e7e5df;
+  --status-encerrada-texto: #3f3b34;
+  --status-analise-fundo: #ede9fe;
+  --status-analise-texto: #5b21b6;
+  --status-aceita-fundo: #dcfce7;
+  --status-aceita-texto: #166534;
+  --status-rejeitada-fundo: #fee2e2;
+  --status-rejeitada-texto: #991b1b;
 
   --fonte: 'Outfit Variable', system-ui, sans-serif;
+  --fonte-marca: 'Archivo Black', 'Outfit Variable', system-ui, sans-serif;
   --ease-saida: cubic-bezier(0.2, 0, 0, 1);
 
   font-family: var(--fonte);
   color: var(--tinta);
+  background: var(--creme);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -30,10 +51,63 @@ body {
 }
 
 ::selection {
-  background: var(--ambar);
+  background: var(--amarelo);
   color: var(--tinta);
 }
 
 input {
-  caret-color: var(--azul);
+  caret-color: var(--tinta);
 }
+
+/* ---------- Marca (logo) ---------- */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.marca-texto {
+  font-family: var(--fonte-marca);
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.marca-clara {
+  color: var(--tinta);
+}
+.marca-clara .marca-ja {
+  color: var(--amarelo-escuro);
+}
+
+.marca-escura {
+  color: var(--creme);
+}
+.marca-escura .marca-ja {
+  color: var(--amarelo);
+}
+
+/* ---------- Badges de status (para as telas de notificação) ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.status-pendente { background: var(--status-pendente-fundo); color: var(--status-pendente-texto); }
+.status-contestada { background: var(--status-contestada-fundo); color: var(--status-contestada-texto); }
+.status-encerrada { background: var(--status-encerrada-fundo); color: var(--status-encerrada-texto); }
+.status-aguardando-analise { background: var(--status-analise-fundo); color: var(--status-analise-texto); }
+.status-aceita { background: var(--status-aceita-fundo); color: var(--status-aceita-texto); }
+.status-rejeitada { background: var(--status-rejeitada-fundo); color: var(--status-rejeitada-texto); }

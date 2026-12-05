@@ -1,0 +1,124 @@
+.app {
+  min-height: 100dvh;
+  background: var(--creme);
+}
+
+.app-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 32px;
+  background: var(--carvao);
+  color: var(--creme);
+  border-bottom: 3px solid var(--amarelo);
+}
+
+.app-topo .marca-simbolo {
+  width: 40px;
+  height: 40px;
+}
+
+.app-topo .marca-texto {
+  font-size: 20px;
+}
+
+.app-usuario {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-nome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.app-papel {
+  font-size: 13px;
+  font-weight: 400;
+  color: #cfcabd;
+}
+
+.app-sair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 14px;
+  border: 1.5px solid rgb(244 241 232 / 0.35);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--creme);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition-property: border-color, color, background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-saida);
+}
+
+.app-sair svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-sair:hover {
+  border-color: var(--amarelo);
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+.app-sair:active {
+  scale: 0.96;
+}
+
+.app-sair:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.app-conteudo {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+@media (max-width: 640px) {
+  .app-topo {
+    padding: 10px 16px;
+  }
+
+  .app-topo .marca-simbolo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .app-topo .marca-texto {
+    font-size: 17px;
+  }
+
+  .app-conteudo {
+    padding: 20px 16px;
+  }
+
+  .app-papel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sair {
+    transition-duration: 0ms;
+  }
+}
