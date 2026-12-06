@@ -5,7 +5,7 @@ import br.ufpi.multaja.api.dto.notificacao.NotificacaoDetalheDTO;
 import br.ufpi.multaja.api.dto.notificacao.NotificacaoRequest;
 import br.ufpi.multaja.api.dto.unidade.UnidadeDTO;
 import br.ufpi.multaja.api.enums.StatusNotificacao;
-import br.ufpi.multaja.notificacoes.client.ContestacoesClient;
+import br.ufpi.multaja.notificacoes.client.ContestacaoConsulta;
 import br.ufpi.multaja.notificacoes.client.UsuariosClient;
 import br.ufpi.multaja.notificacoes.model.Notificacao;
 import br.ufpi.multaja.notificacoes.repository.NotificacaoRepository;
@@ -24,15 +24,15 @@ public class NotificacaoService {
 
     private final NotificacaoRepository repo;
     private final UsuariosClient usuariosClient;
-    private final ContestacoesClient contestacoesClient;
+    private final ContestacaoConsulta contestacaoConsulta;
     private final int prazoDias;
 
     public NotificacaoService(NotificacaoRepository repo, UsuariosClient usuariosClient,
-                              ContestacoesClient contestacoesClient,
+                              ContestacaoConsulta contestacaoConsulta,
                               @Value("${multaja.prazo-contestacao-dias}") int prazoDias) {
         this.repo = repo;
         this.usuariosClient = usuariosClient;
-        this.contestacoesClient = contestacoesClient;
+        this.contestacaoConsulta = contestacaoConsulta;
         this.prazoDias = prazoDias;
     }
 
@@ -62,7 +62,7 @@ public class NotificacaoService {
 
     /** RF-A04 (admin) — com contestação via ContestacoesClient + @CircuitBreaker. */
     public NotificacaoDetalheDTO detalharAdmin(Long id) {
-        throw new UnsupportedOperationException("TODO RF-A04");
+        return contestacaoConsulta.detalhar(toDTO(encontrar(id)));
     }
 
     /** RF-P02. */
@@ -72,7 +72,12 @@ public class NotificacaoService {
 
     /** RF-P02/RF-P04: igual ao detalharAdmin, mas negar se proprietarioId não for o dono. */
     public NotificacaoDetalheDTO detalharProprietario(Long id, Long proprietarioId) {
-        throw new UnsupportedOperationException("TODO RF-P04");
+        Notificacao n = encontrar(id);
+        // escolha da exceção 404 ao invés do 403 do contrato para não revelar a existência do ID
+        if(!n.getProprietarioId().equals(proprietarioId)){
+            throw new RecursoNaoEncontradoException("Notificação "+ id + " não encontrada");
+        }
+        return contestacaoConsulta.detalhar(toDTO(n));
     }
 
     /** Interna: usada pelo contestacoes-service. */
