@@ -12,10 +12,12 @@ import br.ufpi.multaja.notificacoes.repository.NotificacaoRepository;
 import br.ufpi.multaja.util.exception.RecursoNaoEncontradoException;
 import br.ufpi.multaja.util.exception.RegraNegocioException;
 import feign.FeignException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 /** Pessoa 2: regras de negócio das notificações. */
@@ -89,8 +91,33 @@ public class NotificacaoService {
      * Interna: PENDENTE -> CONTESTADA só se dentro do prazo; CONTESTADA -> ENCERRADA;
      * CONTESTADA -> PENDENTE (compensação). Qualquer outra transição: RegraNegocioException.
      */
+    @Transactional
     public NotificacaoDTO atualizarStatus(Long id, StatusNotificacao novoStatus) {
-        throw new UnsupportedOperationException("TODO rota interna");
+        Notificacao n = encontrar(id);
+        StatusNotificacao atual = n.getStatus();
+        LocalDateTime prazo = n.getDataRegistro().plusDays(prazoDias);
+
+        switch (atual){
+            case PENDENTE -> {
+                if(novoStatus != StatusNotificacao.CONTESTADA){
+                    throw new RegraNegocioException("Uma notificação pendente só pode passar para contestada.");
+                }
+                if(LocalDateTime.now().isAfter(prazo)){
+                    throw new RegraNegocioException("O prazo venceu em " +
+                            prazo.format(DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm")) + ".");
+                }
+            }
+            case CONTESTADA -> {
+                if(novoStatus != StatusNotificacao.ENCERRADA && novoStatus != StatusNotificacao.PENDENTE){
+                    throw new RegraNegocioException("Uma notificação contestada só pode ser encerrada.");
+                }
+            }
+            case ENCERRADA -> {
+                throw new RegraNegocioException("Esta notificação já foi encerrada e não pode mais ser alterada.");
+            }
+        }
+        n.setStatus(novoStatus);
+        return toDTO(repo.save(n));
     }
 
     private Notificacao encontrar(Long id){
