@@ -10,6 +10,8 @@ import br.ufpi.multaja.notificacoes.client.UsuariosClient;
 import br.ufpi.multaja.notificacoes.model.Notificacao;
 import br.ufpi.multaja.notificacoes.repository.NotificacaoRepository;
 import br.ufpi.multaja.util.exception.RecursoNaoEncontradoException;
+import br.ufpi.multaja.util.exception.RegraNegocioException;
+import feign.FeignException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -44,7 +46,13 @@ public class NotificacaoService {
 
     /** Chama o usuarios-service e traduz as falhas da chamada em exceções do :util. */
     private UnidadeDTO buscarUnidade(Long unidadeId){
-        throw new UnsupportedOperationException("TODO buscarUnidade");
+        try {
+            return usuariosClient.buscarUnidade(unidadeId);
+        } catch (FeignException.NotFound e){
+            throw new RecursoNaoEncontradoException("Unidade " + unidadeId + " não encontrada");
+        } catch (FeignException e){
+            throw new RegraNegocioException("Serviço de usuários indisponível. Tente novamente em instantes.");
+        }
     }
 
     /** RF-A03. */
