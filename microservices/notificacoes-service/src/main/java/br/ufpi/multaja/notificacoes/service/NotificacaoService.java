@@ -3,14 +3,17 @@ package br.ufpi.multaja.notificacoes.service;
 import br.ufpi.multaja.api.dto.notificacao.NotificacaoDTO;
 import br.ufpi.multaja.api.dto.notificacao.NotificacaoDetalheDTO;
 import br.ufpi.multaja.api.dto.notificacao.NotificacaoRequest;
+import br.ufpi.multaja.api.dto.unidade.UnidadeDTO;
 import br.ufpi.multaja.api.enums.StatusNotificacao;
 import br.ufpi.multaja.notificacoes.client.ContestacoesClient;
 import br.ufpi.multaja.notificacoes.client.UsuariosClient;
 import br.ufpi.multaja.notificacoes.model.Notificacao;
 import br.ufpi.multaja.notificacoes.repository.NotificacaoRepository;
+import br.ufpi.multaja.util.exception.RecursoNaoEncontradoException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /** Pessoa 2: regras de negócio das notificações. */
@@ -33,7 +36,15 @@ public class NotificacaoService {
 
     /** RF-A02: validar unidade via usuariosClient, copiar proprietarioId, salvar PENDENTE. */
     public NotificacaoDTO registrar(NotificacaoRequest request) {
-        throw new UnsupportedOperationException("TODO RF-A02");
+        UnidadeDTO unidade = buscarUnidade(request.unidadeId());
+        Notificacao nova = new Notificacao(unidade.id(), unidade.proprietarioId(), request.tipo(),
+                request.descricao().trim(), request.dataOcorrencia(), LocalDateTime.now());
+        return toDTO(repo.save(nova));
+    }
+
+    /** Chama o usuarios-service e traduz as falhas da chamada em exceções do :util. */
+    private UnidadeDTO buscarUnidade(Long unidadeId){
+        throw new UnsupportedOperationException("TODO buscarUnidade");
     }
 
     /** RF-A03. */
@@ -58,7 +69,7 @@ public class NotificacaoService {
 
     /** Interna: usada pelo contestacoes-service. */
     public NotificacaoDTO buscar(Long id) {
-        throw new UnsupportedOperationException("TODO rota interna");
+        return toDTO(encontrar(id));
     }
 
     /**
@@ -67,6 +78,10 @@ public class NotificacaoService {
      */
     public NotificacaoDTO atualizarStatus(Long id, StatusNotificacao novoStatus) {
         throw new UnsupportedOperationException("TODO rota interna");
+    }
+
+    private Notificacao encontrar(Long id){
+        return repo.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Notificação " + id + " não encontrada"));
     }
 
     private NotificacaoDTO toDTO(Notificacao n) {
