@@ -28,3 +28,11 @@ resilience4j:
         sliding-window-size: 5
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
+        # erro de negócio (404 / 422) não é falha do serviço: não abre o circuito
+        ignore-exceptions:
+          - br.ufpi.multaja.util.exception.RecursoNaoEncontradoException
+          - br.ufpi.multaja.util.exception.RegraNegocioException
+  timelimiter:
+    instances:
+      notificacoes:
+        timeout-duration: 3s
