@@ -6,8 +6,6 @@ spring:
     name: gateway
   cloud:
     gateway:
-      # A ORDEM IMPORTA: a primeira rota cujo Path combina é usada.
-      # Rotas /internal/** NÃO existem aqui de propósito (só entre serviços).
       routes:
         - id: auth
           uri: lb://usuarios-service
@@ -19,7 +17,6 @@ spring:
           predicates:
             - Path=/api/admin/unidades/**
 
-        # precisa vir ANTES da rota geral de notificações do proprietário
         - id: proprietario-contestacao
           uri: lb://contestacoes-service
           predicates:
@@ -43,4 +40,4 @@ eureka:
     prefer-ip-address: true
 
 jwt:
-  secret: ${JWT_SECRET:troque-este-segredo-por-um-texto-longo-de-32-ou-mais-caracteres}
+  secret: ${JWT_SECRET:a-senha-só-o-pedrao-vai-saber}

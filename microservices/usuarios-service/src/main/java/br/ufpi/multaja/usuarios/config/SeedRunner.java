@@ -42,11 +42,13 @@ public class SeedRunner implements CommandLineRunner {
         Usuario maria = usuarios.save(new Usuario("Maria Souza", "maria@multaja.com", encoder.encode("123456"), Perfil.PROPRIETARIO));
         Usuario joao = usuarios.save(new Usuario("João Lima", "joao@multaja.com", encoder.encode("123456"), Perfil.PROPRIETARIO));
         Usuario ana = usuarios.save(new Usuario("Ana Costa", "ana@multaja.com", encoder.encode("123456"), Perfil.PROPRIETARIO));
+        Usuario pedro = usuarios.save(new Usuario("Pedro Alcantara", "pedrao@multaja.com", encoder.encode("123456"), Perfil.PROPRIETARIO));
 
         unidades.save(new Unidade("Bloco A - 101", maria));
         unidades.save(new Unidade("Bloco A - 102", maria));
         unidades.save(new Unidade("Bloco B - 201", joao));
         unidades.save(new Unidade("Bloco C - 301", ana));
+        unidades.save(new Unidade("Bloco A - 104", pedro));
         log.info("Seed de usuários e unidades criado.");
     }
 }
